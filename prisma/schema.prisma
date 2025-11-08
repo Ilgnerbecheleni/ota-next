@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Firmware {
+  id           String   @id @default(cuid())
+  version      String
+  channel      String   @default("stable") // stable | beta | nightly
+  model        String   @default("esp32")  // esp32 | esp32-s3 | etc.
+  required     Boolean  @default(false)    // forçar update
+  notes        String?  // changelog curto
+  fileName     String
+  fileSize     Int
+  sha256       String
+  mime         String
+  createdAt    DateTime @default(now())
+}

@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  ota-next:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ota-next:prod
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # IMPORTANTE: use IP/host alcançável pelo ESP (não use 'localhost')
+      DATABASE_URL: "file:/app/data/dev.db"
+      OTA_BASE_URL: "http://192.168.3.133:3000"  # <- troque pelo IP/host real
+      OTA_SECRET: "troque-este-token-super-seguro"
+      STORAGE_DIR: "/app/uploads"
+      NEXT_PUBLIC_OTA_TOKEN: "opcional_se_for_usar_token_no_upload"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_ENV: "production"
+      PORT: "3000"
+    volumes:
+      - ./uploads:/app/uploads   # binários OTA
+      - ./data:/app/data         # SQLite (dev.db)
